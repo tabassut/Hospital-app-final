@@ -1,0 +1,27 @@
+<h2>Edit Patient</h2>
+
+<form action="/patients/{{patient.patientID}}?_method=PUT" method="POST">
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" value="{{patient.email}}" required>
+
+    <label for="firstName">First Name:</label>
+    <input type="text" id="firstName" name="firstName" value="{{patient.firstName}}" required>
+
+    <label for="lastName">Last Name:</label>
+    <input type="text" id="lastName" name="lastName" value="{{patient.lastName}}" required>
+
+    <label for="phone">Phone:</label>
+    <input type="text" id="phone" name="phone" value="{{patient.phone}}">
+
+    <label for="dateOfBirth">Date of Birth:</label>
+    <input type="date" id="dateOfBirth" name="dateOfBirth" value="{{patient.dateOfBirth}}">
+
+    <label for="address">Address:</label>
+    <textarea id="address" name="address">{{patient.address}}</textarea>
+
+    <label for="insuranceProvider">Insurance Provider:</label>
+    <input type="text" id="insuranceProvider" name="insuranceProvider" value="{{patient.insuranceProvider}}">
+
+    <input type="submit" value="Update Patient">
+    <a href="/patients" class="btn">Cancel</a>
+</form>

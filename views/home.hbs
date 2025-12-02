@@ -1,0 +1,159 @@
+<h2>Departments</h2>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Department ID</th>
+            <th>Department Name</th>
+            <th>Floor</th>
+            <th>Phone Number</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each departments}}
+        <tr>
+            <td>{{this.departmentID}}</td>
+            <td>{{this.departmentName}}</td>
+            <td>{{this.floor}}</td>
+            <td>{{this.phoneNumber}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+
+<h2>Doctors</h2>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Doctor ID</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Specialty</th>
+            <th>Department</th>
+            <th>Phone Extension</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each doctors}}
+        <tr>
+            <td>{{this.doctorID}}</td>
+            <td>{{this.firstName}}</td>
+            <td>{{this.lastName}}</td>
+            <td>{{this.email}}</td>
+            <td>{{this.specialty}}</td>
+            <td>{{this.departmentName}}</td>
+            <td>{{this.phoneExtension}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+
+<h2>Patients</h2>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Patient ID</th>
+            <th>Email</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Phone</th>
+            <th>Date of Birth</th>
+            <th>Address</th>
+            <th>Insurance Provider</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each patients}}
+        <tr>
+            <td>{{this.patientID}}</td>
+            <td>{{this.email}}</td>
+            <td>{{this.firstName}}</td>
+            <td>{{this.lastName}}</td>
+            <td>{{this.phone}}</td>
+            <td>{{this.dateOfBirth}}</td>
+            <td>{{this.address}}</td>
+            <td>{{this.providerName}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+
+<h2>Appointments</h2>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Appointment ID</th>
+            <th>Patient Name</th>
+            <th>Appointment Date Time</th>
+            <th>Duration</th>
+            <th>Status</th>
+            <th>Reason</th>
+            <th>Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each appointments}}
+        <tr>
+            <td>{{this.appointmentID}}</td>
+            <td>{{this.patientName}}</td>
+            <td>{{this.appointmentDateTime}}</td>
+            <td>{{this.duration}}</td>
+            <td>{{this.status}}</td>
+            <td>{{this.reason}}</td>
+            <td>{{this.notes}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+
+<h2>Doctor Appointments</h2>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Doctor Appointment ID</th>
+            <th>Doctor Name</th>
+            <th>Appointment Date Time</th>
+            <th>Role</th>
+            <th>Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each doctorAppointments}}
+        <tr>
+            <td>{{this.doctorAppointmentID}}</td>
+            <td>{{this.doctorFirstName}} {{this.doctorLastName}}</td>
+            <td>{{this.appointmentDateTime}}</td>
+            <td>{{this.role}}</td>
+            <td>{{this.notes}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+
+<h2>Medical Records</h2>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Record ID</th>
+            <th>Appointment ID</th>
+            <th>Patient Name</th>
+            <th>Diagnosis</th>
+            <th>Prescription</th>
+            <th>Follow Up Needed</th>
+            <th>Created Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each medicalRecords}}
+        <tr>
+            <td>{{this.recordID}}</td>
+            <td>{{this.appointmentID}}</td>
+            <td>{{this.patientName}}</td>
+            <td>{{this.diagnosis}}</td>
+            <td>{{this.prescription}}</td>
+            <td>{{this.followUpNeeded}}</td>
+            <td>{{this.createdDate}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>

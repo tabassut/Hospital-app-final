@@ -1,0 +1,24 @@
+<h2>Edit Doctor</h2>
+
+<form action="/doctors/{{doctor.doctorID}}?_method=PUT" method="POST">
+    <label for="firstName">First Name:</label>
+    <input type="text" id="firstName" name="firstName" value="{{doctor.firstName}}" required>
+
+    <label for="lastName">Last Name:</label>
+    <input type="text" id="lastName" name="lastName" value="{{doctor.lastName}}" required>
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" value="{{doctor.email}}" required>
+
+    <label for="specialty">Specialty:</label>
+    <input type="text" id="specialty" name="specialty" value="{{doctor.specialty}}" required>
+
+    <label for="departmentID">Department ID:</label>
+    <input type="number" id="departmentID" name="departmentID" value="{{doctor.departmentID}}" required>
+
+    <label for="phoneExtension">Phone Extension:</label>
+    <input type="text" id="phoneExtension" name="phoneExtension" value="{{doctor.phoneExtension}}">
+
+    <input type="submit" value="Update Doctor">
+    <a href="/doctors" class="btn">Cancel</a>
+</form>

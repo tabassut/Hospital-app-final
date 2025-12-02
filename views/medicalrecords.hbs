@@ -1,0 +1,61 @@
+<nav>
+  <a href="/departments">Departments</a> |
+  <a href="/doctors">Doctors</a> |
+  <a href="/patients">Patients</a> |
+  <a href="/appointments">Appointments</a> |
+  <a href="/doctorappointments">Doctor Appointments</a> |
+  <a href="/medicalrecords">Medical Records</a>
+</nav>
+<h2>Medical Records</h2>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Record ID</th>
+            <th>Appointment ID</th>
+            <th>Diagnosis</th>
+            <th>Prescription</th>
+            <th>Follow Up Needed</th>
+            <th>Created Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each data}}
+        <tr>
+            <td>{{this.recordID}}</td>
+            <td><a href="/appointments/{{this.appointmentID}}">Appt #{{this.appointmentID}}</a></td>
+            <td>{{this.diagnosis}}</td>
+            <td>{{this.prescription}}</td>
+            <td>{{this.followUpNeeded}}</td>
+            <td>{{this.createdDate}}</td>
+            <td class="actions">
+                <a href="/medicalrecords/{{this.recordID}}/edit" class="btn btn-edit">Edit</a>
+                <form action="/medicalrecords/{{this.recordID}}?_method=DELETE" method="POST" style="display:inline;">
+                    <button type="submit" class="btn btn-delete">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+
+<h3>Add New Medical Record</h3>
+<form action="/medicalrecords" method="POST">
+    <label for="appointmentID">Appointment ID:</label>
+    <input type="number" id="appointmentID" name="appointmentID" required>
+    <br>
+    <label for="diagnosis">Diagnosis:</label>
+    <textarea id="diagnosis" name="diagnosis"></textarea>
+    <br>
+    <label for="prescription">Prescription:</label>
+    <textarea id="prescription" name="prescription"></textarea>
+    <br>
+    <label for="followUpNeeded">Follow Up Needed:</label>
+    <input type="checkbox" id="followUpNeeded" name="followUpNeeded" value="1">
+    <br>
+    <label for="createdDate">Created Date:</label>
+    <input type="datetime-local" id="createdDate" name="createdDate" required>
+    <br>
+    <input type="submit" value="Add Medical Record">
+</form>

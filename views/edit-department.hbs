@@ -1,0 +1,15 @@
+<h2>Edit Department</h2>
+
+<form action="/departments/{{department.departmentID}}?_method=PUT" method="POST">
+    <label for="departmentName">Department Name:</label>
+    <input type="text" id="departmentName" name="departmentName" value="{{department.departmentName}}" required>
+
+    <label for="floor">Floor:</label>
+    <input type="number" id="floor" name="floor" value="{{department.floor}}" required>
+
+    <label for="phoneNumber">Phone Number:</label>
+    <input type="text" id="phoneNumber" name="phoneNumber" value="{{department.phoneNumber}}">
+
+    <input type="submit" value="Update Department">
+    <a href="/departments" class="btn">Cancel</a>
+</form>

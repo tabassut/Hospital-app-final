@@ -1,0 +1,71 @@
+ <nav>
+  <a href="/departments">Departments</a> |
+  <a href="/doctors">Doctors</a> |
+  <a href="/patients">Patients</a> |
+  <a href="/appointments">Appointments</a> |
+  <a href="/doctorappointments">Doctor Appointments</a> |
+  <a href="/medicalrecords">Medical Records</a>
+</nav>
+<h2>Patients</h2>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Patient ID</th>
+            <th>Email</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Phone</th>
+            <th>Date of Birth</th>
+            <th>Address</th>
+            <th>Insurance Provider</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each data}}
+        <tr>
+            <td>{{this.patientID}}</td>
+            <td>{{this.email}}</td>
+            <td>{{this.firstName}}</td>
+            <td>{{this.lastName}}</td>
+            <td>{{this.phone}}</td>
+            <td>{{this.dateOfBirth}}</td>
+            <td>{{this.address}}</td>
+            <td>{{this.insuranceProvider}}</td>
+            <td class="actions">
+                <a href="/patients/{{this.patientID}}/edit" class="btn btn-edit">Edit</a>
+                <form action="/patients/{{this.patientID}}?_method=DELETE" method="POST" style="display:inline;">
+                    <button type="submit" class="btn btn-delete">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+
+<h3>Add New Patient</h3>
+<form action="/patients" method="POST">
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" required>
+    <br>
+    <label for="firstName">First Name:</label>
+    <input type="text" id="firstName" name="firstName" required>
+    <br>
+    <label for="lastName">Last Name:</label>
+    <input type="text" id="lastName" name="lastName" required>
+    <br>
+    <label for="phone">Phone:</label>
+    <input type="text" id="phone" name="phone" required>
+    <br>
+    <label for="dateOfBirth">Date of Birth:</label>
+    <input type="date" id="dateOfBirth" name="dateOfBirth" required>
+    <br>
+    <label for="address">Address:</label>
+    <input type="text" id="address" name="address">
+    <br>
+    <label for="insuranceProvider">Insurance Provider:</label>
+    <input type="text" id="insuranceProvider" name="insuranceProvider">
+    <br>
+    <input type="submit" value="Add Patient">
+</form>

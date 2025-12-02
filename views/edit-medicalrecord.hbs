@@ -1,0 +1,18 @@
+<h2>Edit Medical Record</h2>
+
+<form action="/medicalrecords/{{medicalrecord.recordID}}?_method=PUT" method="POST">
+    <label for="diagnosis">Diagnosis:</label>
+    <textarea id="diagnosis" name="diagnosis" required>{{medicalrecord.diagnosis}}</textarea>
+
+    <label for="prescription">Prescription:</label>
+    <textarea id="prescription" name="prescription">{{medicalrecord.prescription}}</textarea>
+
+    <label for="followUpNeeded">Follow-up Needed:</label>
+    <select id="followUpNeeded" name="followUpNeeded">
+        <option value="1" {{#if medicalrecord.followUpNeeded}}selected{{/if}}>Yes</option>
+        <option value="0" {{#unless medicalrecord.followUpNeeded}}selected{{/unless}}>No</option>
+    </select>
+
+    <input type="submit" value="Update Record">
+    <a href="/medicalrecords" class="btn">Cancel</a>
+</form>

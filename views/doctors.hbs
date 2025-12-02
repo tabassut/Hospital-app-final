@@ -1,0 +1,66 @@
+<nav>
+  <a href="/departments">Departments</a> |
+  <a href="/doctors">Doctors</a> |
+  <a href="/patients">Patients</a> |
+  <a href="/appointments">Appointments</a> |
+  <a href="/doctorappointments">Doctor Appointments</a> |
+  <a href="/medicalrecords">Medical Records</a>
+</nav>
+<h2>Doctors</h2>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Doctor ID</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Specialty</th>
+            <th>Department</th>
+            <th>Phone Extension</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each data}}
+        <tr>
+            <td>{{this.doctorID}}</td>
+            <td>{{this.firstName}}</td>
+            <td>{{this.lastName}}</td>
+            <td>{{this.email}}</td>
+            <td>{{this.specialty}}</td>
+            <td><a href="/departments/{{this.departmentID}}">{{this.departmentName}}</a></td>
+            <td>{{this.phoneExtension}}</td>
+            <td class="actions">
+                <a href="/doctors/{{this.doctorID}}/edit" class="btn btn-edit">Edit</a>
+                <form action="/doctors/{{this.doctorID}}?_method=DELETE" method="POST" style="display:inline;">
+                    <button type="submit" class="btn btn-delete">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+
+<h3>Add New Doctor</h3>
+<form action="/doctors" method="POST">
+    <label for="firstName">First Name:</label>
+    <input type="text" id="firstName" name="firstName" required>
+    <br>
+    <label for="lastName">Last Name:</label>
+    <input type="text" id="lastName" name="lastName" required>
+    <br>
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" required>
+    <br>
+    <label for="specialty">Specialty:</label>
+    <input type="text" id="specialty" name="specialty" required>
+    <br>
+    <label for="departmentID">Department ID:</label>
+    <input type="number" id="departmentID" name="departmentID" required>
+    <br>
+    <label for="phoneExtension">Phone Extension:</label>
+    <input type="text" id="phoneExtension" name="phoneExtension">
+    <br>
+    <input type="submit" value="Add Doctor">
+</form>
